@@ -1,12 +1,6 @@
 # Dependencies
 node_modules/
 
-# Environment / secrets
-.env
-.env.local
-.env.*.local
-*.pem
-
 # Logs
 *.log
 logs/
