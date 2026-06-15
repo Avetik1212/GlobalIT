@@ -1,0 +1,11 @@
+{
+  "name": "node-basics-app",
+  "version": "1.0.0",
+  "description": "Lesson 9 — Node.js basics",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "files": "node examples/files.js",
+    "server": "node examples/server.js"
+  }
+}

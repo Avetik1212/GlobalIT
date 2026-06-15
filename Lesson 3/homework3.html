@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lesson 3 — Տնային Աշխատանք</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    h1 { color: #333; }
+    section {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    h2 { margin-top: 0; color: #555; font-size: 18px; }
+    button {
+      padding: 8px 16px;
+      margin: 4px;
+      cursor: pointer;
+      border: none;
+      border-radius: 4px;
+      background: #4a90e2;
+      color: white;
+      font-size: 14px;
+    }
+    button:hover { background: #357abd; }
+    input[type="text"] {
+      padding: 8px;
+      width: 220px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    #live-output {
+      margin-top: 10px;
+      font-size: 20px;
+      color: #333;
+      min-height: 30px;
+    }
+    #todo-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 12px;
+    }
+    #todo-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid #eee;
+    }
+    #todo-list li.done span { text-decoration: line-through; color: #aaa; }
+    #todo-list li button {
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+    #todo-list li .done-btn { background: #27ae60; }
+    #todo-list li .del-btn  { background: #e74c3c; }
+  </style>
+</head>
+<body>
+
+  <h1>Lesson 3 — DOM Տնային Աշխատանք</h1>
+
+  <!-- ───── Задание 1: Random Background Color ───── -->
+  <section>
+    <h2>Задание 1 — Случайный цвет фона</h2>
+    <p>Нажми кнопку — фон страницы сменится на случайный цвет.</p>
+    <button id="color-btn">Change Color</button>
+  </section>
+
+  <!-- ───── Задание 2: Live Text ───── -->
+  <section>
+    <h2>Задание 2 — Живой текст</h2>
+    <input type="text" id="live-input" placeholder="Начни печатать..." />
+    <p id="live-output">Начни печатать...</p>
+  </section>
+
+  <!-- ───── Задание 3: To-Do List ───── -->
+  <section>
+    <h2>Задание 3 — To-Do List</h2>
+    <input type="text" id="todo-input" placeholder="Новая задача..." />
+    <button id="add-btn">Add</button>
+    <ul id="todo-list"></ul>
+  </section>
+
+  <script>
+    // ── Задание 1 ──────────────────────────────────────────────
+    document.querySelector("#color-btn").addEventListener("click", () => {
+      const r = Math.floor(Math.random() * 256);
+      const g = Math.floor(Math.random() * 256);
+      const b = Math.floor(Math.random() * 256);
+      document.body.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+    });
+
+    // ── Задание 2 ──────────────────────────────────────────────
+    const liveInput  = document.querySelector("#live-input");
+    const liveOutput = document.querySelector("#live-output");
+
+    liveInput.addEventListener("input", () => {
+      liveOutput.textContent = liveInput.value || "Начни печатать...";
+    });
+
+    // ── Задание 3 ──────────────────────────────────────────────
+    const todoInput = document.querySelector("#todo-input");
+    const addBtn    = document.querySelector("#add-btn");
+    const todoList  = document.querySelector("#todo-list");
+
+    function addTodo() {
+      const text = todoInput.value.trim();
+      if (!text) return;
+
+      const li   = document.createElement("li");
+      const span = document.createElement("span");
+      span.textContent = text;
+
+      const doneBtn = document.createElement("button");
+      doneBtn.textContent = "Done";
+      doneBtn.className = "done-btn";
+      doneBtn.addEventListener("click", () => {
+        li.classList.toggle("done");
+      });
+
+      const delBtn = document.createElement("button");
+      delBtn.textContent = "Delete";
+      delBtn.className = "del-btn";
+      delBtn.addEventListener("click", () => {
+        li.remove();
+      });
+
+      li.appendChild(span);
+      li.appendChild(doneBtn);
+      li.appendChild(delBtn);
+      todoList.appendChild(li);
+
+      todoInput.value = "";
+      todoInput.focus();
+    }
+
+    addBtn.addEventListener("click", addTodo);
+    todoInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") addTodo();
+    });
+  </script>
+</body>
+</html>

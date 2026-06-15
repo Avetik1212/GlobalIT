@@ -1,0 +1,690 @@
+/* ============================================================
+   УРОК 16 — ФИНАЛЬНЫЙ ПРОЕКТ: СТИЛИ И ФИНАЛЬНЫЕ ШТРИХИ
+   TechBlog — полный CSS файл
+   GlobalIT | 2026
+   ============================================================
+
+   Этот файл — App.css для нашего React проекта.
+   Включает:
+   - CSS переменные для темы
+   - Базовые стили
+   - Компоненты: header, card, form, buttons
+   - Адаптивный дизайн (mobile first)
+   - Тёмная тема
+
+   Используй в App.jsx:
+   import "./App.css";
+   ============================================================ */
+
+
+/* ────────────────────────────────────────────────────────────
+   1. CSS ПЕРЕМЕННЫЕ — ЦВЕТА И РАЗМЕРЫ
+   Легко менять тему меняя переменные в одном месте
+   ──────────────────────────────────────────────────────────── */
+
+:root {
+    /* Цвета */
+    --color-primary:    #e94560;
+    --color-primary-dark: #c73652;
+    --color-bg:         #f5f7fa;
+    --color-surface:    #ffffff;
+    --color-border:     #e2e8f0;
+    --color-text:       #1a202c;
+    --color-text-light: #718096;
+    --color-success:    #48bb78;
+    --color-error:      #f56565;
+
+    /* Тёмная тема */
+    --color-dark-bg:      #0f172a;
+    --color-dark-surface: #1e293b;
+    --color-dark-border:  #334155;
+    --color-dark-text:    #f1f5f9;
+
+    /* Отступы */
+    --spacing-xs:  4px;
+    --spacing-sm:  8px;
+    --spacing-md:  16px;
+    --spacing-lg:  24px;
+    --spacing-xl:  32px;
+    --spacing-2xl: 48px;
+
+    /* Скругления */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+
+    /* Шрифт */
+    --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "Fira Code", "Courier New", monospace;
+
+    /* Тени */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   2. СБРОС И БАЗОВЫЕ СТИЛИ
+   ──────────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+a:hover {
+    color: var(--color-primary-dark);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+    outline: none;
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   3. КОНТЕЙНЕР
+   ──────────────────────────────────────────────────────────── */
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: var(--spacing-xl) var(--spacing-md);
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   4. ШАПКА (HEADER)
+   ──────────────────────────────────────────────────────────── */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #0f172a;
+    border-bottom: 1px solid #1e293b;
+    padding: var(--spacing-md) var(--spacing-xl);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-md);
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--color-primary) !important;
+    letter-spacing: -0.5px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.nav a {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+.nav a:hover,
+.nav a.active {
+    color: #f1f5f9;
+}
+
+.btn-primary {
+    background: var(--color-primary);
+    color: white !important;
+    padding: 6px 16px;
+    border-radius: var(--radius-md);
+}
+.btn-primary:hover {
+    background: var(--color-primary-dark) !important;
+    color: white !important;
+}
+
+.btn-logout {
+    background: transparent;
+    color: #94a3b8;
+    font-size: 0.9rem;
+    padding: 6px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid #334155;
+    transition: all 0.2s;
+}
+.btn-logout:hover {
+    background: #1e293b;
+    color: #f1f5f9;
+}
+
+.avatar-small {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   5. ПОИСК
+   ──────────────────────────────────────────────────────────── */
+
+.search-bar {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: var(--color-surface);
+}
+.search-bar input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.12);
+}
+
+.active-tag {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffe4e8;
+    color: var(--color-primary);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+.active-tag button {
+    background: none;
+    color: var(--color-primary);
+    font-size: 1rem;
+    padding: 0;
+    line-height: 1;
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   6. СЕТКА ПОСТОВ
+   ──────────────────────────────────────────────────────────── */
+
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   7. КАРТОЧКА ПОСТА
+   ──────────────────────────────────────────────────────────── */
+
+.post-card {
+    background: var(--color-surface);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-border);
+    transition: transform 0.25s, box-shadow 0.25s;
+    display: flex;
+    flex-direction: column;
+}
+.post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.post-cover {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.post-card-body {
+    padding: var(--spacing-lg);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.post-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-sm);
+}
+.post-author {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.post-author img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.post-card h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: var(--spacing-sm);
+}
+.post-card h2 a {
+    color: var(--color-text);
+}
+.post-card h2 a:hover {
+    color: var(--color-primary);
+}
+
+.post-excerpt {
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    flex: 1;
+    margin-bottom: var(--spacing-md);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.post-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--spacing-sm);
+    margin-top: auto;
+}
+
+.post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+.tag {
+    background: #f0f4ff;
+    color: #4267b2;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+.tag:hover {
+    background: #dce7ff;
+}
+
+.post-stats {
+    color: var(--color-text-light);
+    font-size: 0.85rem;
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.read-more {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--color-primary) !important;
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   8. СТРАНИЦА ПОСТА
+   ──────────────────────────────────────────────────────────── */
+
+.post-detail {
+    max-width: 740px;
+}
+
+.post-cover-full {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: var(--radius-xl);
+    margin-bottom: var(--spacing-xl);
+}
+
+.post-detail h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: var(--spacing-md);
+}
+
+.post-content {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: #2d3748;
+    margin: var(--spacing-xl) 0;
+    white-space: pre-wrap;
+}
+
+.post-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+    padding: var(--spacing-md) 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: var(--spacing-xl);
+}
+
+.like-btn {
+    background: none;
+    border: 2px solid var(--color-border);
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+.like-btn:hover { border-color: var(--color-primary); }
+.like-btn.liked  { border-color: var(--color-primary); background: #ffe4e8; }
+
+.btn-secondary {
+    background: #f0f4f8;
+    color: var(--color-text);
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    transition: background 0.2s;
+}
+.btn-secondary:hover { background: #e2e8f0; }
+
+.btn-danger {
+    background: none;
+    color: var(--color-error);
+    border: 2px solid var(--color-error);
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    transition: all 0.2s;
+}
+.btn-danger:hover {
+    background: var(--color-error);
+    color: white;
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   9. КОММЕНТАРИИ
+   ──────────────────────────────────────────────────────────── */
+
+.comments h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-lg);
+}
+
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-xl);
+}
+.comment-form textarea {
+    padding: var(--spacing-md);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.95rem;
+    resize: vertical;
+    outline: none;
+}
+.comment-form textarea:focus {
+    border-color: var(--color-primary);
+}
+.comment-form button {
+    align-self: flex-end;
+    background: var(--color-primary);
+    color: white;
+    padding: 8px 20px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+}
+
+.comment {
+    padding: var(--spacing-md) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+.comment strong { margin-right: var(--spacing-sm); }
+.comment span   { color: var(--color-text-light); font-size: 0.85rem; }
+.comment p      { margin-top: var(--spacing-xs); color: #4a5568; }
+
+
+/* ────────────────────────────────────────────────────────────
+   10. ФОРМЫ (LOGIN, REGISTER, CREATE POST)
+   ──────────────────────────────────────────────────────────── */
+
+.auth-page, .create-post {
+    max-width: 480px;
+}
+
+.auth-page h1, .create-post h1 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: var(--spacing-xl);
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    background: var(--color-surface);
+    color: var(--color-text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    margin-bottom: var(--spacing-md);
+    display: block;
+}
+input:focus, textarea:focus, select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.12);
+}
+
+form button[type="submit"] {
+    width: 100%;
+    background: var(--color-primary);
+    color: white;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 700;
+    transition: background 0.2s, transform 0.1s;
+}
+form button[type="submit"]:hover   { background: var(--color-primary-dark); }
+form button[type="submit"]:active  { transform: scale(0.98); }
+form button[type="submit"]:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.error-msg {
+    background: #fff5f5;
+    color: var(--color-error);
+    border: 1px solid #feb2b2;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-md);
+    font-size: 0.9rem;
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   11. ПАГИНАЦИЯ
+   ──────────────────────────────────────────────────────────── */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-xl);
+}
+.pagination button {
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    padding: 8px 18px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    transition: all 0.2s;
+}
+.pagination button:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+.pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   12. ЗАГРУЗКА И ПУСТЫЕ СОСТОЯНИЯ
+   ──────────────────────────────────────────────────────────── */
+
+.loading, .empty {
+    text-align: center;
+    padding: var(--spacing-2xl);
+    color: var(--color-text-light);
+    font-size: 1.1rem;
+}
+.loading::after {
+    content: "";
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--color-border);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   13. АДАПТИВНЫЙ ДИЗАЙН (MOBILE)
+   ──────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+    .header {
+        padding: var(--spacing-md);
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
+        font-size: 0.9rem;
+    }
+
+    .posts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .post-detail h1 {
+        font-size: 1.5rem;
+    }
+
+    .post-actions {
+        flex-wrap: wrap;
+    }
+
+    .container {
+        padding: var(--spacing-md);
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.2rem;
+    }
+
+    .post-card h2 {
+        font-size: 1rem;
+    }
+
+    .auth-page, .create-post {
+        max-width: 100%;
+    }
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   14. ТЁМНАЯ ТЕМА
+   ──────────────────────────────────────────────────────────── */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-bg:      var(--color-dark-bg);
+        --color-surface: var(--color-dark-surface);
+        --color-border:  var(--color-dark-border);
+        --color-text:    var(--color-dark-text);
+    }
+
+    .tag {
+        background: #1e3a5f;
+        color: #90cdf4;
+    }
+
+    .post-content {
+        color: #cbd5e0;
+    }
+
+    input, textarea, select {
+        background: var(--color-dark-surface);
+        color: var(--color-dark-text);
+        border-color: var(--color-dark-border);
+    }
+}
